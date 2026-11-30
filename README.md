@@ -37,6 +37,9 @@ follow-up question a real interviewer would ask next.
   pauses, not an audio recording or a score. It makes no API call and is not
   stored in history or exported. Like the checklist, it refreshes when Streamlit
   receives your edited answer (usually when you leave the text field).
+- **Answer character budget**: see characters used and remaining against the 6,000-character
+  limit while drafting, with a warning when over the limit. Updates when Streamlit
+  receives the edit (usually when you leave the field). No extra API calls or stored data.
 - **Off-topic detection**: in demo mode, an answer that ignores the question
   cannot score well just by being long
 - 34 questions across Technical, System Design, Case Study and Behavioural
