@@ -167,6 +167,18 @@ with practice_tab:
                     "situation, your action, and the result."
                 ),
             )
+            character_count = len(answer)
+            remaining = MAX_ANSWER_CHARS - character_count
+            if remaining >= 0:
+                st.caption(
+                    f"{character_count:,}/{MAX_ANSWER_CHARS:,} characters · "
+                    f"{remaining:,} remaining."
+                )
+            else:
+                st.warning(
+                    f"Answer limit exceeded by {-remaining:,} characters. "
+                    "Shorten your answer before submitting for feedback."
+                )
             word_count = len(answer.split())
             if word_count:
                 # A rough pacing guide, not a recording or a measured duration.
