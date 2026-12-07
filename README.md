@@ -52,6 +52,12 @@ follow-up question a real interviewer would ask next.
 - Weighted overall score and practice decision calculated in the app, not by
   the model, so a 3/10 answer can never be labelled "STRONG YES"
 - Progress tab with a per-criterion chart for the session
+- **Next-answer focus**: Progress shows the lowest average scoring criterion
+  with a concrete practice tip. Choose Demo or Claude when both are present;
+  their scores are kept separate for this summary. Ties show every lowest
+  criterion. Uses only completed session scores, makes no API calls, and
+  adds nothing to storage or CSV exports. This is a practice guide, not a
+  skills assessment.
 - **Retry recent questions**: use **Practise again** beside one of the last five
   attempts in Progress, then open Practice to write a fresh answer. This replaces
   the unfinished draft and clears the displayed feedback while keeping completed

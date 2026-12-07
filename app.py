@@ -258,6 +258,37 @@ with dashboard_tab:
         second.metric("Average weighted score", f"{sum(scores) / len(scores):.1f}/10")
         third.metric("Best weighted score", f"{max(scores):.1f}/10")
 
+        st.markdown("**Focus for your next answer**")
+        # Keep demo and AI scores separate: their grading methods differ.
+        focus_mode = st.selectbox(
+            "Feedback source for practice focus",
+            sorted({item["scores"].get("mode", "ai") for item in history}),
+            format_func=lambda mode: "Demo (rule-based)" if mode == "demo" else "Claude",
+        )
+        focus_history = [
+            item for item in history
+            if item["scores"].get("mode", "ai") == focus_mode
+        ]
+        focus_tips = {
+            "structure_score": ("Structure", "State your main point, explain the steps, then conclude."),
+            "depth_score": ("Depth", "Explain why your approach works and discuss one trade-off."),
+            "examples_score": ("Examples", "Use a concrete project example and describe its result."),
+            "communication_score": ("Communication", "Use short, direct sentences and define technical terms."),
+        }
+        averages = {
+            field: sum(item["scores"][field] for item in focus_history) / len(focus_history)
+            for field in focus_tips
+        }
+        lowest = min(averages.values())
+        for field, average in averages.items():
+            if abs(average - lowest) < 1e-9:
+                label, tip = focus_tips[field]
+                st.write(f"{label}: {average:.1f}/10 average. {tip}")
+        st.caption(
+            f"Lowest average criterion across {len(focus_history)} answers from this source. "
+            "Ties are shown together. This is a practice guide, not a skills assessment."
+        )
+
         if len(history) > 1:
             st.markdown("**Score by criterion over this session**")
             st.line_chart({
