@@ -312,6 +312,20 @@ with dashboard_tab:
                 f"Weighted score: {item['scores']['overall_score']:.1f}/10 · "
                 f"Practice decision: {item['scores']['hire_decision']}"
             )
+            with st.expander("Review this attempt's feedback"):
+                source = (
+                    "Demo (rule-based)"
+                    if item["scores"].get("mode") == "demo" else "Claude"
+                )
+                st.caption(f"Feedback source: {source}")
+                for label, field in (
+                    ("What went well", "what_was_good"),
+                    ("Main gap", "critical_gap"),
+                    ("How to improve", "model_answer_hint"),
+                    ("Likely follow-up question", "follow_up_question"),
+                ):
+                    st.markdown(f"**{label}**")
+                    st.write(item["scores"][field])
             if st.button(
                 "Practise again",
                 key=f"retry_recent_{len(history) - index}",

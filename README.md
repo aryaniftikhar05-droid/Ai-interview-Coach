@@ -63,6 +63,11 @@ follow-up question a real interviewer would ask next.
   the unfinished draft and clears the displayed feedback while keeping completed
   attempts in history. Selecting a retry makes no API call; submit the new answer
   when ready. Retrying does not restore the old answer text or question category.
+- **Review recent feedback**: expand **Review this attempt's feedback** beside
+  any of the last five attempts in Progress to revisit its strengths, main gap,
+  improvement advice and follow-up question. Each review labels its feedback
+  source (Demo or Claude). It uses feedback already held in the session, makes
+  no API call, and does not store or export answer text.
 - CSV export of scores (answer text is never exported)
 
 ## Choose a question to practise
