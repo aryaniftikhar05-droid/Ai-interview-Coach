@@ -343,13 +343,26 @@ with bank_tab:
         placeholder="Try boosting, data scientist, or behavioural...",
         help="Matches every search word across the question, role and question type, ignoring case.",
     )
+    unpractised_only = st.checkbox(
+        "Show only unpractised questions",
+        help="Hides questions completed for the same role in this session, in either feedback mode.",
+    )
     matches = search_questions(search)
+    if unpractised_only:
+        completed = {
+            (item["question"], item["role"]) for item in st.session_state.history
+        }
+        matches = [
+            (question, role, category)
+            for question, role, category in matches
+            if (question, role) not in completed
+        ]
     st.caption(
         f"{len(matches)} questions found. Selecting one starts a fresh answer in Practice "
         "and replaces any unfinished answer."
     )
     if not matches:
-        st.info("No questions match. Try fewer words or clear the search to browse all questions.")
+        st.info("No questions match. Try fewer words, clear the search, or turn off the unpractised filter.")
     for role_name, categories in QUESTION_BANK.items():
         role_matches = {question for question, role, _ in matches if role == role_name}
         if not role_matches:

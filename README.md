@@ -46,6 +46,11 @@ follow-up question a real interviewer would ask next.
   categories, or paste your own question from a real job advert
 - **Searchable question bank**: find a built-in question by topic, role or
   question type, then select it for practice without copying and pasting
+- **Find unpractised questions**: in Question bank, enable **Show only
+  unpractised questions** to hide questions completed for the same role in this
+  session (Demo or Claude). It works together with search. Selecting a question
+  alone does not mark it completed; successful feedback does. Turn the filter off
+  to browse completed questions again. No API calls or extra saved data.
 - Rubric scores for structure, technical depth, examples and communication
 - **Follow-up questions**: answer the interviewer's next question in one click,
   like a real interview loop
